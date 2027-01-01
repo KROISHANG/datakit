@@ -699,9 +699,20 @@ function App() {
       <footer className="footer">
         <span>DataKit</span>
         <p>Free online tools for working with data.</p>
-        <button className="privacy-link" onClick={openPrivacy}>
-          Privacy Policy
-        </button>
+      
+        <div className="footer-links">
+          <button className="privacy-link" onClick={openPrivacy}>
+            Privacy Policy
+          </button>
+      
+          <a
+            href="https://github.com/KROISHANG/datakit/issues"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Feedback
+          </a>
+        </div>
       </footer>
     </div>
   )
