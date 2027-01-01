@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Papa from 'papaparse'
 import { analyzeCSV, type Issue } from './engines/safetyEngine'
 import './App.css'
@@ -41,8 +41,9 @@ const tools: Tool[] = [
 
 function App() {
   const [search, setSearch] = useState('')
-  const [activeTool, setActiveTool] = useState(false)
-  const [showPrivacy, setShowPrivacy] = useState(false)
+  const pathname = window.location.pathname.replace(/\/+$/, '') || '/'
+  const isPrivacyPage = pathname === '/privacy-policy'
+  const isCheckerPage = pathname === '/csv-safety-checker'
   const [fileName, setFileName] = useState('')
   const [issues, setIssues] = useState<Issue[]>([])
   const [totalRows, setTotalRows] = useState(0)
@@ -51,6 +52,29 @@ function App() {
   const [isAnalyzing, setIsAnalyzing] = useState(false)
 
   const parseRequest = useRef(0)
+
+  useEffect(() => {
+    const title = isCheckerPage
+      ? 'CSV Safety Checker — Free Online CSV Analysis | DataKit'
+      : isPrivacyPage
+        ? 'Privacy Policy | DataKit'
+        : 'DataKit — Free Online CSV Tools'
+
+    const description = isCheckerPage
+      ? 'Check CSV files for potential data loss, formatting problems, duplicate headers, and suspicious values. Free browser-based CSV analysis.'
+      : isPrivacyPage
+        ? 'Read the DataKit privacy policy and learn how CSV files and website information are handled.'
+        : 'Free online CSV tools to inspect, compare, and prepare data. No account or installation required.'
+
+    document.title = title
+    let metaDescription = document.querySelector('meta[name="description"]')
+    if (!metaDescription) {
+      metaDescription = document.createElement('meta')
+      metaDescription.setAttribute('name', 'description')
+      document.head.appendChild(metaDescription)
+    }
+    metaDescription.setAttribute('content', description)
+  }, [isCheckerPage, isPrivacyPage])
 
   const filteredTools = tools.filter((tool) =>
     `${tool.name} ${tool.description} ${tool.category}`
@@ -219,46 +243,31 @@ function App() {
   }
 
   function openChecker() {
-    setShowPrivacy(false)
-    resetChecker()
-    setActiveTool(true)
+    window.location.assign('/csv-safety-checker')
   }
 
   function goHome() {
-    resetChecker()
-    setActiveTool(false)
-    setShowPrivacy(false)
-  }
-
-  function openPrivacy() {
-    resetChecker()
-    setActiveTool(false)
-    setShowPrivacy(true)
-    window.scrollTo({ top: 0, behavior: 'smooth' })
+    window.location.assign('/')
   }
 
   return (
     <div className="site">
       <header className="header">
         <div className="header-inner">
-          <a className="logo" href="#" onClick={goHome}>
+          <a className="logo" href="/">
             DataKit
           </a>
 
           <nav>
-            <a href="#" onClick={goHome}>Home</a>
-            <a href="#tools" onClick={() => { setShowPrivacy(false); setActiveTool(false) }}>
-              All tools
-            </a>
-            <a href="#about" onClick={() => { setShowPrivacy(false); setActiveTool(false) }}>
-              About
-            </a>
+            <a href="/">Home</a>
+            <a href="/#tools">All tools</a>
+            <a href="/#about">About</a>
           </nav>
         </div>
       </header>
 
       <main className="main">
-        {showPrivacy ? (
+        {isPrivacyPage ? (
           <section className="about">
             <button className="back-button" onClick={goHome}>
               ← Back to home
@@ -339,7 +348,7 @@ function App() {
               when available.
             </p>
           </section>
-        ) : !activeTool ? (
+        ) : !isCheckerPage ? (
           <>
             <section className="home-hero">
               <div className="hero-copy">
@@ -701,9 +710,9 @@ function App() {
         <p>Free online tools for working with data.</p>
       
         <div className="footer-links">
-          <button className="privacy-link" onClick={openPrivacy}>
+          <a className="privacy-link" href="/privacy-policy">
             Privacy Policy
-          </button>
+          </a>
       
           <a
             href="https://github.com/KROISHANG/datakit/issues"
