@@ -1,4 +1,3 @@
-
 import { useRef, useState } from 'react'
 import Papa from 'papaparse'
 import { analyzeCSV, type Issue } from './engines/safetyEngine'
@@ -43,6 +42,7 @@ const tools: Tool[] = [
 function App() {
   const [search, setSearch] = useState('')
   const [activeTool, setActiveTool] = useState(false)
+  const [showPrivacy, setShowPrivacy] = useState(false)
   const [fileName, setFileName] = useState('')
   const [issues, setIssues] = useState<Issue[]>([])
   const [totalRows, setTotalRows] = useState(0)
@@ -172,7 +172,6 @@ function App() {
       ['Findings indicate potential risks, not confirmed data corruption.'],
     ]
 
-    // Mitigate spreadsheet formula injection in exported values.
     const safeReport = report.map((row) =>
       row.map((cell) => {
         const value = String(cell ?? '')
@@ -220,6 +219,7 @@ function App() {
   }
 
   function openChecker() {
+    setShowPrivacy(false)
     resetChecker()
     setActiveTool(true)
   }
@@ -227,6 +227,14 @@ function App() {
   function goHome() {
     resetChecker()
     setActiveTool(false)
+    setShowPrivacy(false)
+  }
+
+  function openPrivacy() {
+    resetChecker()
+    setActiveTool(false)
+    setShowPrivacy(true)
+    window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
   return (
@@ -239,10 +247,10 @@ function App() {
 
           <nav>
             <a href="#" onClick={goHome}>Home</a>
-            <a href="#tools" onClick={() => setActiveTool(false)}>
+            <a href="#tools" onClick={() => { setShowPrivacy(false); setActiveTool(false) }}>
               All tools
             </a>
-            <a href="#about" onClick={() => setActiveTool(false)}>
+            <a href="#about" onClick={() => { setShowPrivacy(false); setActiveTool(false) }}>
               About
             </a>
           </nav>
@@ -250,7 +258,88 @@ function App() {
       </header>
 
       <main className="main">
-        {!activeTool ? (
+        {showPrivacy ? (
+          <section className="about">
+            <button className="back-button" onClick={goHome}>
+              ← Back to home
+            </button>
+
+            <span className="section-eyebrow">DATAKIT POLICIES</span>
+            <h1>Privacy Policy</h1>
+
+            <p>
+              <strong>Last updated:</strong> January 1, 2027
+            </p>
+
+            <p>
+              DataKit is designed to provide simple online tools for
+              working with data. This policy explains how information
+              is handled when you visit and use our website.
+            </p>
+
+            <h2>1. CSV file processing</h2>
+            <p>
+              When you use CSV Safety Checker, the selected CSV file
+              is processed locally in your browser. The file contents
+              are not uploaded to a DataKit application server as part
+              of the analysis process.
+            </p>
+
+            <p>
+              Your selected file is not intentionally stored by
+              DataKit. Analysis results are held in the current
+              browser session and are cleared when you reset the tool
+              or leave the checker.
+            </p>
+
+            <h2>2. Website information</h2>
+            <p>
+              Our hosting provider, Cloudflare, may process
+              technical information associated with website requests,
+              such as IP addresses, browser information, and
+              request logs, as part of providing and securing
+              the website.
+            </p>
+
+            <h2>3. Cookies and tracking</h2>
+            <p>
+              DataKit does not currently require an account or use
+              advertising trackers as part of its CSV analysis tool.
+              Our hosting provider may use technical mechanisms
+              necessary to operate and protect the website.
+            </p>
+
+            <h2>4. Third-party services</h2>
+            <p>
+              DataKit is hosted using Cloudflare infrastructure.
+              The handling of technical website information by
+              Cloudflare is also subject to its own privacy policy.
+            </p>
+
+            <h2>5. Data security</h2>
+            <p>
+              Local browser processing helps avoid sending CSV
+              contents to our application server. However, no
+              website or software can guarantee absolute security.
+              Avoid using sensitive or confidential files unless
+              you are authorized to process them.
+            </p>
+
+            <h2>6. Changes to this policy</h2>
+            <p>
+              This policy may be updated as DataKit develops and
+              introduces additional features. Any changes will
+              be reflected on this page.
+            </p>
+
+            <h2>7. Contact</h2>
+            <p>
+              For questions or concerns about this policy, please
+              use the contact information provided on our website
+              when available.
+            </p>
+          </section>
+        ) : !activeTool ? (
           <>
             <section className="home-hero">
               <div className="hero-copy">
@@ -271,10 +360,7 @@ function App() {
                 </p>
 
                 <div className="hero-actions">
-                  <button
-                    className="primary-cta"
-                    onClick={openChecker}
-                  >
+                  <button className="primary-cta" onClick={openChecker}>
                     Try CSV Safety Checker →
                   </button>
 
@@ -346,34 +432,20 @@ function App() {
                 {filteredTools.map((tool) => (
                   <article className="tool-item" key={tool.name}>
                     <div className="tool-info">
-                      <span className="category">
-                        {tool.category}
-                      </span>
-
+                      <span className="category">{tool.category}</span>
                       <h3>{tool.name}</h3>
-
                       <p>{tool.description}</p>
                     </div>
 
                     <div className="tool-action">
-                      <span
-                        className={
-                          tool.status === 'Available'
-                            ? 'status available'
-                            : 'status'
-                        }
-                      >
+                      <span className={tool.status === 'Available' ? 'status available' : 'status'}>
                         {tool.status}
                       </span>
 
                       {tool.status === 'Available' ? (
-                        <button onClick={openChecker}>
-                          Open tool
-                        </button>
+                        <button onClick={openChecker}>Open tool</button>
                       ) : (
-                        <span className="disabled-label">
-                          Coming soon
-                        </span>
+                        <span className="disabled-label">Coming soon</span>
                       )}
                     </div>
                   </article>
@@ -409,9 +481,7 @@ function App() {
               ← Back to all tools
             </button>
 
-            <div className="breadcrumb">
-              Home / CSV Safety Checker
-            </div>
+            <div className="breadcrumb">Home / CSV Safety Checker</div>
 
             <h1>CSV Safety Checker</h1>
 
@@ -430,31 +500,24 @@ function App() {
 
               <label className="upload-button">
                 Choose CSV file
-
                 <input
                   type="file"
                   accept=".csv,text/csv"
                   onChange={(event) => {
                     const file = event.target.files?.[0]
-
                     if (file) handleFile(file)
-
                     event.target.value = ''
                   }}
                 />
               </label>
 
               {fileName && (
-                <p className="file-name">
-                  Selected file: {fileName}
-                </p>
+                <p className="file-name">Selected file: {fileName}</p>
               )}
             </div>
 
             {error && (
-              <p className="error-message" role="alert">
-                {error}
-              </p>
+              <p className="error-message" role="alert">{error}</p>
             )}
 
             {isAnalyzing && (
@@ -467,19 +530,12 @@ function App() {
               <div className="results">
                 <div className="results-title">
                   <div>
-                    <span className="category">
-                      ANALYSIS COMPLETE
-                    </span>
-
+                    <span className="category">ANALYSIS COMPLETE</span>
                     <h2>Analysis results</h2>
-
                     <p>{fileName}</p>
                   </div>
 
-                  <button
-                    className="reset-button"
-                    onClick={resetChecker}
-                  >
+                  <button className="reset-button" onClick={resetChecker}>
                     Check another file
                   </button>
                 </div>
@@ -512,11 +568,7 @@ function App() {
                     <div className="breakdown-track">
                       <div
                         className="breakdown-fill warning-fill"
-                        style={{
-                          width: issues.length
-                            ? `${(warningCount / issues.length) * 100}%`
-                            : '0%',
-                        }}
+                        style={{ width: issues.length ? `${(warningCount / issues.length) * 100}%` : '0%' }}
                       />
                     </div>
                     <strong>{warningCount}</strong>
@@ -527,11 +579,7 @@ function App() {
                     <div className="breakdown-track">
                       <div
                         className="breakdown-fill info-fill"
-                        style={{
-                          width: issues.length
-                            ? `${(infoCount / issues.length) * 100}%`
-                            : '0%',
-                        }}
+                        style={{ width: issues.length ? `${(infoCount / issues.length) * 100}%` : '0%' }}
                       />
                     </div>
                     <strong>{infoCount}</strong>
@@ -578,21 +626,12 @@ function App() {
                                   {issue.type}
                                 </span>
                               </td>
-
                               <td>
                                 <strong>{issue.column}</strong>
-                                <span className="table-subtext">
-                                  Row {issue.row}
-                                </span>
+                                <span className="table-subtext">Row {issue.row}</span>
                               </td>
-
-                              <td>
-                                <code>{issue.value}</code>
-                              </td>
-
-                              <td className="issue-message">
-                                {issue.message}
-                              </td>
+                              <td><code>{issue.value}</code></td>
+                              <td className="issue-message">{issue.message}</td>
                             </tr>
                           ))}
                         </tbody>
@@ -606,12 +645,9 @@ function App() {
                     <div>
                       <h3>CSV preview</h3>
                       <p>
-                        A preview of the first{' '}
-                        {Math.max(0, previewRows.length - 1)}
-                        {' '}data rows.
+                        A preview of the first {Math.max(0, previewRows.length - 1)} data rows.
                       </p>
                     </div>
-
                     <span className="preview-count">
                       {totalRows.toLocaleString()} total rows
                     </span>
@@ -622,14 +658,9 @@ function App() {
                       <thead>
                         <tr>
                           <th>#</th>
-
-                          {(previewRows[0] || []).map(
-                            (header, index) => (
-                              <th key={index}>
-                                {header || `Column ${index + 1}`}
-                              </th>
-                            )
-                          )}
+                          {(previewRows[0] || []).map((header, index) => (
+                            <th key={index}>{header || `Column ${index + 1}`}</th>
+                          ))}
                         </tr>
                       </thead>
 
@@ -637,14 +668,9 @@ function App() {
                         {previewRows.slice(1).map((row, rowIndex) => (
                           <tr key={rowIndex}>
                             <td>{rowIndex + 1}</td>
-
-                            {(previewRows[0] || []).map(
-                              (_, columnIndex) => (
-                                <td key={columnIndex}>
-                                  {row[columnIndex] ?? ''}
-                                </td>
-                              )
-                            )}
+                            {(previewRows[0] || []).map((_, columnIndex) => (
+                              <td key={columnIndex}>{row[columnIndex] ?? ''}</td>
+                            ))}
                           </tr>
                         ))}
                       </tbody>
@@ -673,6 +699,9 @@ function App() {
       <footer className="footer">
         <span>DataKit</span>
         <p>Free online tools for working with data.</p>
+        <button className="privacy-link" onClick={openPrivacy}>
+          Privacy Policy
+        </button>
       </footer>
     </div>
   )
