@@ -1048,3 +1048,12 @@ button {
 .footer-links button:hover {
   text-decoration: underline;
 }
+
+
+/* Center the CSV Safety Checker description */
+.checker-description {
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto 32px;
+  line-height: 1.6;
+}

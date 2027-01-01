@@ -63,7 +63,7 @@ function App() {
         : 'DataKit — Free Online CSV Tools'
 
     const description = isCheckerPage
-      ? 'Check CSV files for duplicate headers, inconsistent rows, leading zeros, long numbers, and potential date issues. Free browser-based analysis.'
+      ? 'Free online CSV checker for duplicate headers, uneven rows, leading-zero risks, long numbers, and potential date issues. Analyze files privately in your browser.'
       : isPrivacyPage
         ? 'Learn how DataKit processes CSV files and handles technical information when you use our free online tools.'
         : 'Free online CSV tools to check data quality, detect formatting issues, and prevent common spreadsheet import problems. No account or installation required.'
@@ -763,6 +763,97 @@ function App() {
                 </p>
               </div>
             )}
+
+            <section className="about checker-guide" aria-labelledby="checker-guide-title">
+              <span className="section-eyebrow">CSV FILE VALIDATION</span>
+              <h2 id="checker-guide-title">Check your CSV before importing it</h2>
+              <p>
+                CSV files are commonly used to move data between spreadsheets,
+                business systems, online stores, and other applications. Small
+                formatting differences can cause problems when a file is opened
+                or imported. DataKit's free CSV Safety Checker looks for selected
+                patterns that may deserve a closer review.
+              </p>
+
+              <h3>What does the CSV Safety Checker look for?</h3>
+              <ul>
+                <li>
+                  <strong>Duplicate headers:</strong> repeated column names that
+                  may make fields difficult to distinguish.
+                </li>
+                <li>
+                  <strong>Inconsistent row lengths:</strong> rows that contain
+                  a different number of fields from the header or other rows.
+                </li>
+                <li>
+                  <strong>Leading-zero risks:</strong> values such as codes or
+                  identifiers that spreadsheet software may reinterpret as numbers.
+                </li>
+                <li>
+                  <strong>Long numeric values:</strong> long numbers that may
+                  lose precision when handled by some spreadsheet applications.
+                </li>
+                <li>
+                  <strong>Potential date issues:</strong> date-like values that
+                  appear invalid or may need closer inspection.
+                </li>
+              </ul>
+              <p>
+                These checks identify potential issues, not every possible
+                problem in a CSV file. Review the findings in context before
+                changing or importing your data.
+              </p>
+
+              <h3>How to check a CSV file</h3>
+              <ol>
+                <li>Choose a CSV file from your device using the upload control above.</li>
+                <li>Wait while DataKit reads and analyzes the file in your browser.</li>
+                <li>Review the summary, detected findings, and sample of the CSV data.</li>
+                <li>Download the analysis report if you want a separate record of the findings.</li>
+              </ol>
+
+              <h3>Private, browser-based analysis</h3>
+              <p>
+                The selected CSV file is processed locally in your browser.
+                Its contents are not uploaded to a DataKit application server
+                as part of the analysis process. DataKit does not require an
+                account, and the checker is free to use. Avoid selecting files
+                containing sensitive information unless you are authorized to
+                process them.
+              </p>
+
+              <h3>Frequently asked questions</h3>
+              <details>
+                <summary>Is this CSV checker free?</summary>
+                <p>Yes. DataKit's CSV Safety Checker is free to use and does not require an account.</p>
+              </details>
+              <details>
+                <summary>Does the checker upload my CSV file?</summary>
+                <p>
+                  No. The selected file is analyzed locally in your browser
+                  and is not uploaded to a DataKit application server for analysis.
+                </p>
+              </details>
+              <details>
+                <summary>Can it automatically fix CSV problems?</summary>
+                <p>
+                  No. The checker reports potential issues for you to review.
+                  It does not modify or repair the original CSV file.
+                </p>
+              </details>
+              <details>
+                <summary>What is the maximum file size?</summary>
+                <p>The current upload limit is 20 MB per CSV file.</p>
+              </details>
+              <details>
+                <summary>Does a clean report guarantee that my CSV is error-free?</summary>
+                <p>
+                  No. The checker uses a defined set of detection rules. It may
+                  not identify every issue, so review important data before
+                  relying on it.
+                </p>
+              </details>
+            </section>
           </section>
         )}
       </main>
