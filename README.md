@@ -1,75 +1,57 @@
-# React + TypeScript + Vite
+# DataKit
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**Free online tools for working with CSV files.**
 
-Currently, two official plugins are available:
+DataKit helps you inspect and work with CSV files without the guesswork. Simple, browser-based tools designed to make everyday data tasks easier.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+**[Visit DataKit](https://datakit.thekroishang.workers.dev)**
 
-## React Compiler
+---
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Available tools
 
-## Expanding the ESLint configuration
+### CSV Safety Checker
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+Check your CSV files for potential data issues before using or importing them.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+It can identify:
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+- Duplicate column headers
+- Inconsistent row lengths
+- Numbers that may lose leading zeros
+- Long numeric identifiers
+- Potentially invalid date values
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+You can also download an analysis report.
 
-```
+## Coming soon
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+- **CSV Comparator** — Compare two CSV files and identify differences.
+- **CSV Schema Detector** — Identify column structures and data types.
+- **CSV Column Mapper** — Map and organize columns between datasets.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Why DataKit?
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- Free to use
+- No account required
+- No installation required
+- Browser-based processing
+- Downloadable analysis reports
 
-```
+## Privacy
+
+Selected CSV files are processed locally in your browser and are not intentionally uploaded to DataKit's application server.
+
+Avoid using files containing sensitive or confidential information. DataKit does not guarantee complete security.
+
+See our website's Privacy Policy for more information.
+
+## Feedback
+
+Found a bug or have an idea for a new tool?
+
+**[Share feedback or report an issue on GitHub](https://github.com/KROISHANG/datakit/issues)**
+
+---
+
+*DataKit is an independent project currently under active development. More tools and improvements are on the way.*
