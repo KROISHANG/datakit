@@ -54,26 +54,88 @@ function App() {
   const parseRequest = useRef(0)
 
   useEffect(() => {
+    const baseUrl = 'https://datakit.thekroishang.workers.dev'
+
     const title = isCheckerPage
-      ? 'CSV Safety Checker — Free Online CSV Analysis | DataKit'
+      ? 'Free CSV Checker — Find CSV Data Issues | DataKit'
       : isPrivacyPage
         ? 'Privacy Policy | DataKit'
         : 'DataKit — Free Online CSV Tools'
 
     const description = isCheckerPage
-      ? 'Check CSV files for potential data loss, formatting problems, duplicate headers, and suspicious values. Free browser-based CSV analysis.'
+      ? 'Check CSV files for duplicate headers, inconsistent rows, leading zeros, long numbers, and potential date issues. Free browser-based analysis.'
       : isPrivacyPage
-        ? 'Read the DataKit privacy policy and learn how CSV files and website information are handled.'
-        : 'Free online CSV tools to inspect, compare, and prepare data. No account or installation required.'
+        ? 'Learn how DataKit processes CSV files and handles technical information when you use our free online tools.'
+        : 'Free online CSV tools to check data quality, detect formatting issues, and prevent common spreadsheet import problems. No account or installation required.'
+
+    const path = isCheckerPage
+      ? '/csv-safety-checker'
+      : isPrivacyPage
+        ? '/privacy-policy'
+        : '/'
+
+    const canonicalUrl = `${baseUrl}${path}`
 
     document.title = title
-    let metaDescription = document.querySelector('meta[name="description"]')
-    if (!metaDescription) {
-      metaDescription = document.createElement('meta')
-      metaDescription.setAttribute('name', 'description')
-      document.head.appendChild(metaDescription)
+
+    const setMeta = (
+      selector: string,
+      attribute: string,
+      value: string,
+      createTag?: { name?: string; property?: string }
+    ) => {
+      let element = document.querySelector(selector)
+
+      if (!element && createTag) {
+        element = document.createElement('meta')
+
+        if (createTag.name) {
+          element.setAttribute('name', createTag.name)
+        }
+
+        if (createTag.property) {
+          element.setAttribute('property', createTag.property)
+        }
+
+        document.head.appendChild(element)
+      }
+
+      element?.setAttribute(attribute, value)
     }
-    metaDescription.setAttribute('content', description)
+
+    let canonical = document.querySelector('link[rel="canonical"]')
+
+    if (!canonical) {
+      canonical = document.createElement('link')
+      canonical.setAttribute('rel', 'canonical')
+      document.head.appendChild(canonical)
+    }
+
+    canonical.setAttribute('href', canonicalUrl)
+
+    setMeta('meta[name="description"]', 'content', description, {
+      name: 'description',
+    })
+
+    setMeta('meta[property="og:title"]', 'content', title, {
+      property: 'og:title',
+    })
+
+    setMeta('meta[property="og:description"]', 'content', description, {
+      property: 'og:description',
+    })
+
+    setMeta('meta[property="og:url"]', 'content', canonicalUrl, {
+      property: 'og:url',
+    })
+
+    setMeta('meta[name="twitter:title"]', 'content', title, {
+      name: 'twitter:title',
+    })
+
+    setMeta('meta[name="twitter:description"]', 'content', description, {
+      name: 'twitter:description',
+    })
   }, [isCheckerPage, isPrivacyPage])
 
   const filteredTools = tools.filter((tool) =>
